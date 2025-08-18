@@ -74,7 +74,24 @@ const authenticateToken = async (req, res, next) => {
             return res.status(401).json({ error: 'Session expirée ou invalide' });
         }
 
-        const session = sessions[0];
+      WHERE s.expires_at > NOW() AND u.is_active = TRUE
+    `);
+
+        // Find session with constant-time comparison
+        let session = null;
+        for (const s of sessions) {
+            const storedToken = Buffer.from(s.token, 'utf8');
+            const providedToken = Buffer.from(token, 'utf8');
+            if (storedToken.length === providedToken.length &&
+                crypto.timingSafeEqual(storedToken, providedToken)) {
+                session = s;
+                break;
+            }
+        }
+
+        if (!session) {
+            return res.status(401).json({ error: 'Session expirée ou invalide' });
+        }
         req.user = {
             userId: session.user_id,
             username: session.username,
