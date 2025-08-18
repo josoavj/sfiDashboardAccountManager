@@ -1,8 +1,8 @@
-# Description
+## Description
 
-- **Type:** Web Application
+- Account manager 
 - **Techno:** ReactJS, ExpressJS
 
 ## Contributors
 
-- **[Josoa886](https://github.com/Josoa886)**
+- **[josoavj](https://github.com/josoavj)**
