@@ -38,13 +38,7 @@ let db;
 async function initDatabase() {
     try {
         db = await mysql.createConnection(dbConfig);
-// Initialisation du pool de connexions DB
-async function initDatabase() {
-    try {
-        db = mysql.createPool(dbConfig);
-        // Test de la connexion avec une requête simple
-        await db.query('SELECT 1');
-        console.log('✅ Connexion à la base de données établie (pool)');
+        console.log('✅ Connexion à la base de données établie');
     } catch (error) {
         console.error('❌ Erreur de connexion à la base de données:', error);
         process.exit(1);
@@ -74,24 +68,7 @@ const authenticateToken = async (req, res, next) => {
             return res.status(401).json({ error: 'Session expirée ou invalide' });
         }
 
-      WHERE s.expires_at > NOW() AND u.is_active = TRUE
-    `);
-
-        // Find session with constant-time comparison
-        let session = null;
-        for (const s of sessions) {
-            const storedToken = Buffer.from(s.token, 'utf8');
-            const providedToken = Buffer.from(token, 'utf8');
-            if (storedToken.length === providedToken.length &&
-                crypto.timingSafeEqual(storedToken, providedToken)) {
-                session = s;
-                break;
-            }
-        }
-
-        if (!session) {
-            return res.status(401).json({ error: 'Session expirée ou invalide' });
-        }
+        const session = sessions[0];
         req.user = {
             userId: session.user_id,
             username: session.username,
