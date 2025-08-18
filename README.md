@@ -1,6 +1,6 @@
-# Description
+## Description
 
-- Account manager using 
+- Account manager 
 - **Techno:** ReactJS, ExpressJS
 
 ## Contributors
