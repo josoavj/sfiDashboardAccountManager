@@ -61,7 +61,10 @@ INSERT INTO roles (name, description) VALUES
 -- Création d'un utilisateur administrateur par défaut
 -- Mot de passe: admin123 (hash bcrypt avec salt 10)
 INSERT INTO users (username, email, password_hash, first_name, last_name, role_id, email_verified) VALUES
-    ('admin', 'admin@example.com', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Admin', 'System', 1, TRUE);
+-- IMPORTANT: Pour des raisons de sécurité, aucun utilisateur administrateur par défaut n'est créé.
+-- Après l'installation, veuillez créer un compte administrateur avec un mot de passe fort en utilisant un outil de hachage bcrypt.
+-- Exemple de commande pour générer un hash bcrypt (à exécuter dans votre terminal) :
+--   node -e "console.log(require('bcrypt').hashSync('VOTRE_MOT_DE_PASSE', 10))"
 
 -- Index pour optimiser les performances
 CREATE INDEX idx_users_email ON users(email);
