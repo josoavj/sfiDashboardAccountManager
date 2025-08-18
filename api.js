@@ -38,7 +38,13 @@ let db;
 async function initDatabase() {
     try {
         db = await mysql.createConnection(dbConfig);
-        console.log('✅ Connexion à la base de données établie');
+// Initialisation du pool de connexions DB
+async function initDatabase() {
+    try {
+        db = mysql.createPool(dbConfig);
+        // Test de la connexion avec une requête simple
+        await db.query('SELECT 1');
+        console.log('✅ Connexion à la base de données établie (pool)');
     } catch (error) {
         console.error('❌ Erreur de connexion à la base de données:', error);
         process.exit(1);
