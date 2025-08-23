@@ -26,8 +26,8 @@ src/
 
 1. **Cloner le projet**
 ```bash
-git clone <repo-url>
-cd user-management-api
+git clone https://github.com/josoavj/sfiDashboardAccountManager.git
+cd sfiDashboardAccountManager
 ```
 
 2. **Installer les dépendances**
