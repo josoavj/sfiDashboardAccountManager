@@ -53,14 +53,14 @@ CREATE TABLE activity_logs (
 );
 
 -- Insertion des rôles par défaut
-INSERT INTO roles (name, description) VALUES
-                                          ('admin', 'Administrateur avec tous les privilèges'),
-                                          ('user', 'Utilisateur standard'),
-                                          ('moderator', 'Modérateur avec privilèges limités');
+INSERT INTO roles (name, description) VALUES 
+('admin', 'Administrateur avec tous les privilèges'),
+('user', 'Utilisateur standard'),
+('moderator', 'Modérateur avec privilèges limités');
 
 -- Création d'un utilisateur administrateur par défaut
 -- Mot de passe: admin123 (hash bcrypt avec salt 10)
-INSERT INTO users (username, email, password_hash, first_name, last_name, role_id, email_verified) VALUES
+-- INSERT INTO users (username, email, password_hash, first_name, last_name, role_id, email_verified) VALUES 
 -- IMPORTANT: Pour des raisons de sécurité, aucun utilisateur administrateur par défaut n'est créé.
 -- Après l'installation, veuillez créer un compte administrateur avec un mot de passe fort en utilisant un outil de hachage bcrypt.
 -- Exemple de commande pour générer un hash bcrypt (à exécuter dans votre terminal) :
